@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليلك للخارج — نسخة مطوّرة</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <style>
+    :root {
+      --bg1: #070d1f;
+      --bg2: #172554;
+      --bg3: #0f766e;
+      --card: rgba(15, 23, 42, 0.72);
+      --card-border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --danger: #f87171;
+      --ok: #4ade80;
+    }
+    body.light {
+      --bg1: #eff6ff;
+      --bg2: #dbeafe;
+      --bg3: #ccfbf1;
+      --card: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #0d9488;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.22), transparent 45%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2) 60%, var(--bg3));
+      padding: 16px 14px 96px;
+    }
+    .app { max-width: 780px; margin: 0 auto; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 21px; letter-spacing: -0.2px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .kpi {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .kpi .num { font-size: 18px; font-weight: 700; color: var(--accent); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    button, input, select {
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--text);
+      font-size: 13px;
+    }
+    body.light button, body.light input, body.light select {
+      background: #fff; color: #0f172a;
+    }
+    button { cursor: pointer; font-weight: 600; transition: transform 0.12s ease, opacity 0.15s ease; }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061224; border: none;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px;
+      background: rgba(56,189,248,0.18); color: var(--accent);
+    }
+    .pill.ok { background: rgba(74,222,128,0.18); color: var(--ok); }
+    .pill.warn { background: rgba(248,113,113,0.2); color: var(--danger); }
+    .country-card .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .country-card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 9px 0; }
+    .bar-wrap { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.22); overflow: hidden; margin-top: 6px; }
+    .bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid var(--card-border); padding: 9px 6px; text-align: start; }
+    th { color: var(--muted); font-weight: 600; }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      display: flex; justify-content: space-around;
+      background: rgba(7, 13, 31, 0.92); backdrop-filter: blur(14px);
+      padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--card-border); z-index: 20;
+    }
+    body.light .nav { background: rgba(255,255,255,0.94); }
+    .nav button {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 12.5px; padding: 6px 10px;
+    }
+    .nav button.active { color: var(--accent); background: rgba(56,189,248,0.14); }
+    .hidden { display: none; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <h1 id="title">دليلك للخارج</h1>
+        <p id="subtitle">منصة الطالب الجزائري للوجهات، المنح، والميزانية</p>
+      </div>
+      <div class="row">
+        <button id="installBtn" class="primary hidden" onclick="installPwa()">تثبيت التطبيق</button>
+        <select id="langSelect" onchange="setLang(this.value)">
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+        <button onclick="toggleTheme()" title="تبديل المظهر">🌓</button>
+      </div>
+    </div>
+
+    <div class="card grid-2">
+      <div class="kpi"><div class="num" id="kpiCountries">5</div><div class="lbl">وجهات دراسية</div></div>
+      <div class="kpi"><div class="num" id="kpiFavs">0</div><div class="lbl">منح مفضلة</div></div>
+      <div class="kpi"><div class="num" id="kpiBest">—</div><div class="lbl">أفضل توافق حالي</div></div>
+    </div>
+
+    <section id="tab-home">
+      <div class="card">
+        <h3 style="margin:0 0 10px">المطابقة الذكية حسب ملفك</h3>
+        <div class="row">
+          <input id="gpa" type="number" step="0.1" min="0" max="20" value="16" placeholder="المعدل /20" style="width:110px" />
+          <input id="budget" type="number" value="6000" placeholder="الميزانية السنوية (€)" style="width:155px" />
+          <select id="langPref">
+            <option value="fr">فرنسية (TCF/DELF)</option>
+            <option value="en">إنجليزية (IELTS)</option>
+            <option value="tr">تركية / أخرى</option>
+          </select>
+          <button class="primary" onclick="runMatch()">احسب التوافق</button>
+        </div>
+        <div id="matchResult" style="margin-top:12px;"></div>
+      </div>
+      <div id="countriesList"></div>
+    </section>
+
+    <section id="tab-sch" class="hidden">
+      <div class="card row">
+        <input id="q" oninput="renderSch()" placeholder="ابحث عن منحة أو بلد..." style="flex:1;min-width:160px" />
